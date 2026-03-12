@@ -10,9 +10,9 @@ data/
 │   ├── systemds-2.1.0-rc3.xlsx
 │   └── systemds-3.1.0-rc1.xlsx
 ├── output/                       # 转换输出目录
-│   ├── systemds-2.1.0-rc3.json  # 单项目 JSON（798 条）
-│   ├── systemds-3.1.0-rc1.json  # 单项目 JSON（1150 条）
-│   └── data.json                 # 合并后的全量数据（1948 条）
+│   ├── systemds-2.1.0-rc3.json  # 单项目 JSON（726 条）
+│   ├── systemds-3.1.0-rc1.json  # 单项目 JSON（926 条）
+│   └── data.json                 # 合并后的全量数据（1652 条）
 ├── xlsx_to_json.py               # 转换脚本
 └── README.md
 ```
@@ -77,6 +77,8 @@ python xlsx_to_json.py
 - 以 xlsx 第一行作为字段名（表头）
 - `file` 字段中的 `\` 路径分隔符统一替换为 `/`
 - 每条记录自动添加 `project` 字段（取自文件名），并置于首位
+- 仅保留 `file` 字段以 `.java` 结尾的记录（不区分大小写）
+- 脚本运行结束时会自动将所有单文件 JSON 合并为 `output/data.json`
 - `datetime` 类型自动转换为 ISO 8601 字符串
 - `None` 值保持为 JSON `null`
 - 多 Sheet 的文件，输出文件名格式为 `<文件名>_<Sheet名>.json`

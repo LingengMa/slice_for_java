@@ -50,6 +50,12 @@ def xlsx_to_json(xlsx_path: Path, output_dir: Path) -> None:
                     record[header] = value.replace("\\", "/")
                 else:
                     record[header] = value
+
+            # 仅保留 .java 文件（忽略大小写），否则跳过该条记录
+            file_path = record.get("file")
+            if not (isinstance(file_path, str) and file_path.lower().endswith(".java")):
+                continue
+
             records.append(record)
 
         stem = xlsx_path.stem
