@@ -1,0 +1,19 @@
+{
+  "total": 7,
+  "by_status": {
+    "no_nodes_fallback": 3,
+    "success": 2,
+    "text_fallback": 2
+  },
+  "by_project": {
+    "systemds-2.1.0-rc3": 5,
+    "systemds-3.1.0-rc1": 2
+  },
+  "by_cwe": {
+    "CWE-327": 2,
+    "CWE-532": 2,
+    "CWE-676": 1,
+    "CWE-798": 1,
+    "CWE-330": 1
+  }
+}
